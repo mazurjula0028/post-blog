@@ -1,0 +1,53 @@
+<%- include("partials/header") %>
+
+<div class="form-card">
+  <h1>Редагувати пост</h1>
+  <p class="form-subtitle">Внесіть потрібні зміни та збережіть оновлену публікацію.</p>
+
+  <% if (errorMessage) { %>
+    <div class="alert-error"><%= errorMessage %></div>
+  <% } %>
+
+  <form action="/posts/<%= post._id %>?_method=PUT" method="POST" class="post-form">
+    <div class="form-group">
+      <label for="title">Назва поста</label>
+      <input
+        type="text"
+        id="title"
+        name="title"
+        value="<%= post.title %>"
+        maxlength="150"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="author">Автор</label>
+      <input
+        type="text"
+        id="author"
+        name="author"
+        value="<%= post.author %>"
+        maxlength="80"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="description">Опис</label>
+      <textarea
+        id="description"
+        name="description"
+        rows="6"
+        required
+      ><%= post.description %></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Зберегти зміни</button>
+      <a href="/posts/<%= post._id %>" class="btn btn-secondary">Скасувати</a>
+    </div>
+  </form>
+</div>
+
+<%- include("partials/footer") %>

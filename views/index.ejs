@@ -1,0 +1,57 @@
+<%- include("partials/header") %>
+
+<section class="hero">
+  <span class="hero-eyebrow">Editorial Space · <%= posts.length %> публікацій</span>
+  <h1 class="hero-title">Ідеї для Блогу</h1>
+  <div class="hero-bar">
+    <p class="hero-subtitle">Створюйте, редагуйте та керуйте публікаціями в сучасному мінімалістичному блозі.</p>
+    <form action="/" method="GET" class="search-form">
+      <input
+        type="text"
+        name="q"
+        value="<%= searchQuery %>"
+        placeholder="Пошук постів..."
+      />
+      <button type="submit" class="btn btn-primary">Знайти</button>
+      <% if (searchQuery) { %>
+        <a href="/" class="btn btn-link">✕</a>
+      <% } %>
+    </form>
+  </div>
+</section>
+
+<% if (posts.length === 0) { %>
+  <div class="empty-state">
+    <h2><%= searchQuery ? "Нічого не знайдено" : "Поки що порожньо" %></h2>
+    <p><%= searchQuery ? "Спробуйте інший запит або скиньте фільтр пошуку." : "Опублікуйте свій перший пост, щоб розпочати стрічку." %></p>
+    <a href="/posts/new" class="btn btn-primary">Створити пост</a>
+  </div>
+<% } else { %>
+  <div class="posts-grid">
+    <% posts.forEach((post) => { %>
+      <article class="post-card">
+        <div class="post-meta">
+          <span class="author-badge"><%= post.author %></span>
+          <span><%= new Date(post.createdAt).toLocaleDateString("uk-UA") %></span>
+        </div>
+        <h2 class="post-title">
+          <a href="/posts/<%= post._id %>"><%= post.title %></a>
+        </h2>
+        <p class="post-description"><%= post.description %></p>
+        <div class="post-actions">
+          <a href="/posts/<%= post._id %>" class="btn btn-secondary">Читати &rarr;</a>
+          <a href="/posts/<%= post._id %>/edit" class="btn btn-secondary">Редагувати</a>
+          <form
+            action="/posts/<%= post._id %>?_method=DELETE"
+            method="POST"
+            onsubmit="return confirm('Видалити цей пост?');"
+          >
+            <button type="submit" class="btn btn-danger">Видалити</button>
+          </form>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include("partials/footer") %>

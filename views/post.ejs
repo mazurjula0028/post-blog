@@ -1,0 +1,27 @@
+<%- include("partials/header") %>
+
+<a href="/" class="back-link">&larr; Усі публікації</a>
+
+<article class="post-detail">
+  <div class="post-meta">
+    <span class="author-badge"><%= post.author %></span>
+    <span><%= new Date(post.createdAt).toLocaleString("uk-UA") %></span>
+  </div>
+
+  <h1><%= post.title %></h1>
+  <p class="post-full-text"><%= post.description %></p>
+
+  <div class="post-actions">
+    <a href="/" class="btn btn-secondary">&larr; До списку</a>
+    <a href="/posts/<%= post._id %>/edit" class="btn btn-primary">Редагувати</a>
+    <form
+      action="/posts/<%= post._id %>?_method=DELETE"
+      method="POST"
+      onsubmit="return confirm('Видалити цей пост?');"
+    >
+      <button type="submit" class="btn btn-danger">Видалити</button>
+    </form>
+  </div>
+</article>
+
+<%- include("partials/footer") %>

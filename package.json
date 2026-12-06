@@ -1,0 +1,30 @@
+{
+  "name": "post-blog",
+  "version": "1.0.0",
+  "description": "Post Blog web application built with Node.js, Express.js, EJS, and MongoDB using the MVC pattern",
+  "main": "app.js",
+  "scripts": {
+    "dev": "nodemon app.js",
+    "start": "node app.js"
+  },
+  "keywords": [
+    "blog",
+    "express",
+    "ejs",
+    "mongodb",
+    "mongoose",
+    "mvc"
+  ],
+  "author": "Мазур Юлія",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "method-override": "^3.0.0",
+    "mongoose": "^8.9.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
