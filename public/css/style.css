@@ -392,7 +392,7 @@ body::after {
 /* Перший пост — великий «головний матеріал» */
 .posts-grid .post-card:first-child {
   grid-column: 1 / -1;
-  padding: 48px;
+  padding: 78px 48px 48px;
   min-height: 320px;
   justify-content: flex-end;
   background:
